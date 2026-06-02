@@ -13,8 +13,8 @@ export function Blob({ className = "", color = "bg-grape-200" }) {
 
 const shapes = [
   { Icon: Cloud, color: "text-sky-300", size: 48, top: "8%", left: "5%", delay: 0 },
-  { Icon: Star, color: "text-sunny-300", size: 32, top: "16%", left: "92%", delay: 0.6 },
-  { Icon: Sparkles, color: "text-candy-300", size: 28, top: "60%", left: "4%", delay: 1.2 },
+  { Icon: Star, color: "text-sunny-300", size: 32, top: "16%", left: "92%", delay: 0.6, mobile: true },
+  { Icon: Sparkles, color: "text-candy-300", size: 28, top: "60%", left: "4%", delay: 1.2, mobile: true },
   { Icon: Heart, color: "text-coral-300", size: 28, top: "75%", left: "90%", delay: 0.4 },
   { Icon: Star, color: "text-mint-300", size: 24, top: "40%", left: "94%", delay: 0.9 },
   { Icon: Cloud, color: "text-grape-200", size: 56, top: "70%", left: "8%", delay: 1.8 },
@@ -23,10 +23,10 @@ const shapes = [
 export function ScatteredShapes({ className = "" }) {
   return (
     <div className={`pointer-events-none absolute inset-0 -z-10 ${className}`} aria-hidden>
-      {shapes.map(({ Icon, color, size, top, left, delay }, i) => (
+      {shapes.map(({ Icon, color, size, top, left, delay, mobile }, i) => (
         <motion.div
           key={i}
-          className={`absolute ${color}`}
+          className={`absolute ${color} ${mobile ? "" : "hidden sm:block"}`}
           style={{ top, left }}
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{

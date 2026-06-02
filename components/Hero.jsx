@@ -17,7 +17,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate overflow-hidden pt-28 pb-20 sm:pt-32 lg:pt-36 lg:pb-28"
+      className="relative isolate overflow-hidden pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28"
     >
       {/* Background blobs */}
       <Blob className="left-[-10%] top-10 h-[420px] w-[420px]" color="bg-sky-200" />
@@ -27,11 +27,33 @@ export default function Hero() {
 
       <div className="absolute inset-0 -z-10 grid-bg opacity-40" aria-hidden />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:px-10">
         {/* Copy */}
-        <div className="relative z-10 mx-auto max-w-2xl text-center lg:mx-0 lg:text-left">
+        <div className="relative z-10 mx-auto max-w-[22rem] text-center sm:max-w-2xl lg:mx-0 lg:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto mb-4 flex max-w-[20rem] items-center gap-3 rounded-[1.75rem] border border-white/80 bg-white/75 p-3 text-left shadow-soft backdrop-blur sm:hidden"
+          >
+            <div className="relative grid h-24 w-24 flex-none place-items-center overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-sunny-100 via-white to-candy-100">
+              <Mascot size={86} />
+            </div>
+            <div>
+              <p className="font-display text-xl font-bold leading-tight text-ink">
+                Oi, eu sou a Lumi!
+              </p>
+              <p className="mt-1 text-sm font-semibold leading-snug text-ink/60">
+                Vamos brincar de inglês hoje?
+              </p>
+              <span className="mt-2 inline-flex rounded-full bg-mint-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-mint-500">
+                Demo sem cadastro
+              </span>
+            </div>
+          </motion.div>
+
           <motion.div initial="hidden" animate="show" custom={0} variants={fadeUp}>
-            <span className="section-eyebrow">
+            <span className="section-eyebrow max-sm:px-3 max-sm:text-[10px] max-sm:tracking-[0.12em]">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-mint-500" />
@@ -45,7 +67,7 @@ export default function Hero() {
             animate="show"
             custom={1}
             variants={fadeUp}
-            className="heading-display mt-5 text-balance text-5xl sm:text-6xl lg:text-7xl"
+            className="heading-display mt-4 text-balance text-[2.55rem] leading-[0.98] sm:mt-5 sm:text-6xl lg:text-7xl"
           >
             Seu filho aprende inglês{" "}
             <span className="relative inline-block">
@@ -80,7 +102,7 @@ export default function Hero() {
             animate="show"
             custom={2}
             variants={fadeUp}
-            className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-ink/70 lg:text-xl"
+            className="mx-auto mt-4 max-w-[20rem] text-pretty text-base leading-7 text-ink/70 sm:mt-5 sm:max-w-xl sm:text-lg lg:mx-0 lg:text-xl"
           >
             Atividades curtas, áudio nativo e jogos visuais para crianças de{" "}
             <strong className="text-ink">2 a 6 anos</strong> começarem sem pressão.
@@ -92,17 +114,17 @@ export default function Hero() {
             animate="show"
             custom={3}
             variants={fadeUp}
-            className="mt-7 flex flex-col items-center gap-3 sm:flex-row lg:items-start"
+            className="mt-5 flex flex-col items-center gap-2.5 sm:mt-7 sm:flex-row sm:gap-3 lg:items-start"
           >
-            <a href="#pricing" className="btn-primary group w-full sm:w-auto">
+            <a href="#pricing" className="btn-primary group w-full max-sm:py-3.5 sm:w-auto">
               Começar grátis agora
               <ArrowRight className="h-5 w-5 transition group-hover:translate-x-0.5" />
             </a>
-            <a href="#interactive" className="btn-secondary w-full sm:w-auto">
+            <a href="#interactive" className="btn-secondary w-full max-sm:py-3.5 sm:w-auto">
               <Gamepad2 className="h-5 w-5" />
               Experimentar atividade
             </a>
-            <a href="#workbooks" className="btn-secondary w-full sm:w-auto">
+            <a href="#workbooks" className="btn-secondary hidden w-full sm:inline-flex sm:w-auto">
               <BookOpen className="h-5 w-5" />
               Ver apostilas
             </a>
@@ -113,7 +135,7 @@ export default function Hero() {
             animate="show"
             custom={3.5}
             variants={fadeUp}
-            className="mt-3 text-sm font-bold text-ink/55"
+            className="mx-auto mt-3 max-w-[18rem] text-xs font-bold leading-snug text-ink/55 sm:max-w-none sm:text-sm"
           >
             Sem cartão de crédito · primeira atividade em menos de 1 minuto
           </motion.p>
@@ -123,20 +145,20 @@ export default function Hero() {
             animate="show"
             custom={4}
             variants={fadeUp}
-            className="mt-5 grid grid-cols-2 gap-2 text-left sm:grid-cols-4"
+            className="mt-4 grid grid-cols-2 gap-2 text-left sm:mt-5 sm:grid-cols-4"
           >
             {[
               ["4.9/5", "avaliação"],
               ["12.000+", "famílias"],
               ["240+", "atividades"],
               ["98%", "satisfação"],
-            ].map(([num, label]) => (
+            ].map(([num, label], i) => (
               <div
                 key={label}
-                className="rounded-2xl border border-white/70 bg-white/70 px-3 py-2 shadow-chunk backdrop-blur"
+                className={`rounded-2xl border border-white/70 bg-white/75 px-3 py-2 shadow-chunk backdrop-blur ${i > 1 ? "hidden sm:block" : ""}`}
               >
-                <p className="font-display text-lg font-bold text-ink">{num}</p>
-                <p className="text-xs font-bold uppercase tracking-wide text-ink/50">
+                <p className="font-display text-base font-bold text-ink sm:text-lg">{num}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wide text-ink/50 sm:text-xs">
                   {label}
                 </p>
               </div>
@@ -148,7 +170,7 @@ export default function Hero() {
             animate="show"
             custom={5}
             variants={fadeUp}
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm lg:justify-start"
+            className="mt-6 hidden flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm sm:flex lg:justify-start"
           >
             <div className="flex items-center -space-x-2">
               {[1, 2, 3, 4].map((i) => (
@@ -183,7 +205,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="relative mx-auto w-full max-w-md lg:max-w-none"
+          className="relative mx-auto hidden w-full max-w-md sm:block lg:max-w-none"
         >
           <div className="relative aspect-square w-full">
             {/* Big glassy disc */}

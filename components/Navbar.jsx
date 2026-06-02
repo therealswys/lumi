@@ -33,10 +33,10 @@ export default function Navbar() {
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/40 bg-cream/80 py-2 backdrop-blur-xl"
-            : "py-4"
+            ? "top-0 border-b border-white/40 bg-cream/80 py-2 backdrop-blur-xl"
+            : "top-3 py-4 sm:top-4"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
